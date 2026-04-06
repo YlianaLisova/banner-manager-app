@@ -1,0 +1,43 @@
+<mat-toolbar>
+  <button mat-icon-button (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <span>{{ isEditMode() ? 'Edit Banner' : 'New Banner' }}</span>
+</mat-toolbar>
+
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="top-row">
+      <mat-form-field appearance="outline" class="name-field">
+        <mat-label>Banner name</mat-label>
+
+        <input matInput formControlName="name" placeholder="Enter banner name" />
+        @if (form.get('name')?.hasError('required')) {
+          <mat-error>Name is required</mat-error>
+        }
+
+        @if (form.get('name')?.hasError('minlength')) {
+          <mat-error>At least 2 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        type="submit"
+        class="save-btn"
+        [disabled]="form.invalid || !imagePreview() || saving()"
+      >
+        {{ saving() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+
+    <bm-banner-upload
+      [previewSrc]="imagePreview()"
+      (fileSelected)="imagePreview.set($event)"
+      (imageCleared)="imagePreview.set(null)"
+    />
+  </form>
+</div>
+
+<bm-footer />

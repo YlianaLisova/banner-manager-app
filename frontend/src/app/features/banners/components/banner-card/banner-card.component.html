@@ -1,0 +1,14 @@
+<mat-card class="banner-card" (click)="view.emit(banner.id)">
+  <img mat-card-image [src]="banner.image" [alt]="banner.name" />
+  <mat-card-content>
+    <p class="banner-name">{{ banner.name }}</p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button mat-icon-button matTooltip="Edit" (click)="$event.stopPropagation(); edit.emit(banner.id)">
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button mat-icon-button color="warn" matTooltip="Delete" (click)="$event.stopPropagation(); delete.emit(banner.id)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

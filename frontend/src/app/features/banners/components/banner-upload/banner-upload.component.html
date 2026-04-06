@@ -1,0 +1,39 @@
+<div class="upload-section">
+  <div
+    class="drop-zone"
+    role="button"
+    tabindex="0"
+    (click)="fileInput.click()"
+    (keydown.enter)="fileInput.click()"
+  >
+    <mat-icon>cloud_upload</mat-icon>
+    <p>Drag an image here<br />or click the button below</p>
+    <button mat-stroked-button type="button" (click)="$event.stopPropagation(); fileInput.click()">
+      <mat-icon>download</mat-icon>
+      Choose image
+    </button>
+    <input
+      #fileInput
+      type="file"
+      accept=".jpg,.jpeg,.png"
+      hidden
+      (change)="onFileChange($event)"
+    />
+  </div>
+
+  @if (previewSrc) {
+    <div class="preview-wrapper">
+      <img [src]="previewSrc" alt="Image preview" />
+      <button
+        mat-icon-button
+        type="button"
+        color="warn"
+        class="remove-btn"
+        aria-label="Remove image"
+        (click)="imageCleared.emit()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  }
+</div>

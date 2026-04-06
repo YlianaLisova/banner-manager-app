@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+mat-card {
+  height: 100%;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  img[mat-card-image] {
+    height: 160px;
+    object-fit: cover;
+  }
+
+  .banner-name {
+    margin: 4px 0 0;
+    font-weight: 500;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

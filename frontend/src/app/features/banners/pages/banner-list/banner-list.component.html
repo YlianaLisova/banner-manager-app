@@ -1,0 +1,36 @@
+<mat-toolbar>
+  <span class="logo">Banner Manager</span>
+  <span class="flex"></span>
+
+  <button mat-flat-button (click)="goToCreate()">
+    <mat-icon>add</mat-icon>
+    New Banner
+  </button>
+</mat-toolbar>
+
+<div class="page-content">
+  @if (loading()) {
+    <div class="centered">
+      <mat-progress-spinner mode="indeterminate" diameter="48" />
+    </div>
+  } @else if (banners().length === 0) {
+    <div class="empty-state">
+      <mat-icon>image_not_supported</mat-icon>
+      <p>No banners yet. Create your first one.</p>
+      <button mat-flat-button (click)="goToCreate()">Create Banner</button>
+    </div>
+  } @else {
+    <div class="banner-grid">
+      @for (banner of banners(); track banner.id) {
+        <bm-banner-card
+          [banner]="banner"
+          (view)="viewBanner($event)"
+          (edit)="editBanner($event)"
+          (delete)="deleteBanner($event)"
+        />
+      }
+    </div>
+  }
+</div>
+
+<bm-footer />

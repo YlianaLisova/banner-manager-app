@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+}
+
+.form-container {
+  flex: 1;
+  max-width: 760px;
+  width: 100%;
+  margin: 32px auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .name-field {
+    flex: 1;
+  }
+
+  .save-btn {
+    margin-top: 4px;
+    height: 56px;
+    padding: 0 28px;
+    min-width: 120px;
+  }
+}

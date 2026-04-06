@@ -1,0 +1,30 @@
+<mat-toolbar>
+  <button mat-icon-button (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <span>Banner details</span>
+  <span class="flex-spacer"></span>
+
+  @if (banner()) {
+    <button mat-stroked-button (click)="edit()">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </button>
+  }
+</mat-toolbar>
+
+<div class="detail-container">
+  @if (banner(); as b) {
+    <img class="banner-image" [src]="b.image" [alt]="b.name" />
+
+    <div class="banner-info">
+      <h2>{{ b.name }}</h2>
+      <p class="created-at">Created {{ b.createdAt | date: 'dd MMM yyyy, HH:mm' }}</p>
+    </div>
+  } @else {
+    <p class="not-found">Banner not found.</p>
+  }
+</div>
+
+<bm-footer />
